@@ -1367,3 +1367,16 @@ not the specific names.
 
 Reviewers should reject new change-detector tests; authors should convert
 them into invariants before re-requesting review.
+
+## Skill spine
+
+Four owned skills are canonical in this repo's skill directory. Read them before sizing work:
+
+- `ambition` - Altitude (the goal beyond the goal, three rungs), Depth (the field's instruments and raw data), Range (nouns into verbs, then the crew). Absorbs be-ambitious, l99, superintelligence.
+- `spec-spine` - the only spec entry point. Acceptance criteria a stranger can check.
+- `outside-judge` - the only authority on "done". Evidence ladder 0-5; rung 1 is not evidence.
+- `agent-loop` - PLAN -> BUILD -> VERIFY -> RECORD, state file at `.loop/<slug>.md`.
+
+Upstream is vendored and pinned, not copied: `addyosmani/agent-skills` 0.6.19 and `cursor/plugins/pstack`. Routers `pstack` and `agent-skills` index them; bodies read on demand from `C:\Users\frank\.claude\skills-vendor\`.
+
+Governor: `powershell -File C:\Users\frank\.claude\scripts\skill-estate.ps1 -Mode verify`.

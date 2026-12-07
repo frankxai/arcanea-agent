@@ -1,19 +1,41 @@
 ---
 name: outside-judge
-description: Decides whether work is actually done, using something other than the model that did it. Applies when a claim of "fixed", "done", "shipped", "passing" or "verified" is about to be made, before a merge or deploy, after any bug fix, or whenever the user asks "did you actually check", "prove it", "show me". Owns the evidence ladder, maker-not-checker rule, and refutation default. Supersedes verification-loop, verification-quality, prove-it-works, and officer-corps as the entry point.
+description: Decides whether work is done using proof from elsewhere.
 metadata:
   derived_from: pstack principle-prove-it-works + officer-corps + verification-loop
   owner: Frank
   status: canonical
 ---
 
-# Outside judge
+# Outside Judge Skill
 
-The only sentence this skill exists to stop: *"I've fixed it."*
+Decides whether work is actually done, using something other than the model that did it. The only
+sentence this skill exists to stop is "I've fixed it." It ranks the proof, keeps maker separate from
+checker, and starts from refutation.
 
-## The evidence ladder
+## When to Use
 
-Rank the proof. Use the highest rung you can reach, and say which rung you used.
+- A claim of "fixed", "done", "shipped", "passing" or "verified" is about to be made.
+- Before a merge or a deploy.
+- After any bug fix.
+- The user asks "did you actually check", "prove it", or "show me".
+
+## Prerequisites
+
+- The exact command, test or measurement that decides the claim.
+- The artifact: the diff, the build, or the running instance.
+- A fresh-context reviewer for anything irreversible or security-sensitive.
+- `terminal` to run the judge, and `read_file` for the diff when reasoning is all you have.
+
+## How to Run
+
+1. State the claim in one line.
+2. Pick the highest rung of the evidence ladder you can actually reach.
+3. Run the judge and capture its real output.
+4. Write the four-part claim, including the gap.
+5. If the top rung is out of reach, name the rung you used and the cheapest path to a real judge.
+
+## Quick Reference
 
 | Rung | Proof | Trust |
 |---|---|---|
@@ -24,10 +46,9 @@ Rank the proof. Use the highest rung you can reach, and say which rung you used.
 | 1 | Reading the diff and reasoning about it | **Not evidence** |
 | 0 | Confidence, or "should work" | **Never** |
 
-If you are stuck at rung 1, say so in the claim. "I read it and it looks right; I did not run it" is
-an honest rung-1 statement and is worth more than a fake rung 4.
+## Procedure
 
-## Maker is not checker
+### Maker is not checker
 
 The agent that produced the work may not be the one that signs it off. In practice:
 
@@ -36,7 +57,7 @@ The agent that produced the work may not be the one that signs it off. In practi
 - On anything irreversible or security-sensitive, spawn a fresh-context reviewer that never saw the
   reasoning, and give it the diff only.
 
-## Refutation default
+### Refutation default
 
 Start from "this is broken" and try to prove it. Concretely:
 
@@ -47,7 +68,7 @@ Start from "this is broken" and try to prove it. Concretely:
 
 A negative case you tried and passed is worth more than ten positive cases.
 
-## Claim format
+### Claim format
 
 Every completion claim carries four parts:
 
@@ -61,10 +82,25 @@ Gap:      <what this does NOT prove>
 The `Gap` line is mandatory. Work without a stated gap reads as overselling, and overselling is the
 failure mode this skill exists to prevent.
 
-## When you cannot judge
+### When you cannot judge
 
 Say the rung and the gap, then name the cheapest path to a real judge:
 
 - No test harness → write the smallest failing test.
 - No staging → use local with production data shape.
 - No access → name the credential or dataset needed and stop. Do not simulate the result.
+
+## Pitfalls
+
+- **Rung 1 as proof.** Reading the diff and reasoning about it is not evidence.
+- **Confidence as proof.** Rung 0 is never acceptable in a completion claim.
+- **Self-grading.** The maker reasoning as the judge is rung 1 at best.
+- **Simulating a result.** A fabricated rung 4 is worse than an honest rung 1.
+- **No gap line.** A claim without a stated gap reads as overselling.
+
+## Verification
+
+- The claim carries all four parts: claim, judge, result, gap.
+- The judge number matches the proof actually run, and the command is quoted exactly.
+- The gap names what the proof does not cover.
+- On irreversible or security-sensitive work, the reviewer never saw the reasoning, only the diff.

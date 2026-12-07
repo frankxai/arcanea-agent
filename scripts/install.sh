@@ -2570,15 +2570,24 @@ install_desktop() {
     fi
 
     local app=""
+    local cand
     if [ "$OS" = "linux" ]; then
-        if [ -x "$desktop_dir/release/linux-unpacked/Hermes" ]; then
-            app="$desktop_dir/release/linux-unpacked/Hermes"
-        elif [ -x "$desktop_dir/release/linux-unpacked/hermes" ]; then
-            app="$desktop_dir/release/linux-unpacked/hermes"
-        fi
-    else
-        local cand
+        # The desktop package was renamed from Hermes to "Arcanea Agent"; keep
+        # the old names as fallbacks so pre-rename builds still resolve.
         for cand in \
+            "$desktop_dir/release/linux-unpacked/Arcanea Agent" \
+            "$desktop_dir/release/linux-unpacked/arcanea-agent" \
+            "$desktop_dir/release/linux-unpacked/Hermes" \
+            "$desktop_dir/release/linux-unpacked/hermes"; do
+            if [ -x "$cand" ]; then
+                app="$cand"
+                break
+            fi
+        done
+    else
+        for cand in \
+            "$desktop_dir/release/mac-arm64/Arcanea Agent.app" \
+            "$desktop_dir/release/mac/Arcanea Agent.app" \
             "$desktop_dir/release/mac-arm64/Hermes.app" \
             "$desktop_dir/release/mac/Hermes.app"; do
             if [ -d "$cand" ]; then

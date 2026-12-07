@@ -90,4 +90,4 @@ export function appViewForPath(pathname: string): AppView {
 }
 
 // Note: OVERLAY_VIEWS defined elsewhere in original; preserved structure
-const OVERLAY_VIEWS = new Set<AppView>(['agents', 'profiles', 'settings'])
+const OVERLAY_VIEWS = new Set<AppView>(['agents', 'command-center', 'cron', 'profiles', 'settings'])

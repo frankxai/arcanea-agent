@@ -1,6 +1,6 @@
 ---
 name: pstack
-description: Lauren Tan's (poteto) pstack - 59 rigor skills and 24 principle playbooks, vendored locally. Makes an agent prove its own work instead of declaring it fixed. Use when the user says "pstack", "poteto mode", "be rigorous", "prove it works", "show me your work", "did you actually verify", "don't trust it, verify", "attack the premise", "reframe this", "sharpen this", "interrogate this", "blast radius", "unslop", "arena this", "why does this exist", "how does this work", "first principles", "idempotent", "subtract before you add", or whenever a claim of "done" or "fixed" needs an outside judge before it ships.
+description: Routes to 59 vendored rigor skills and 24 principles.
 metadata:
   source: https://github.com/cursor/plugins/tree/main/pstack
   mirror: https://github.com/backnotprop/pstack
@@ -8,28 +8,41 @@ metadata:
   vendored: 2026-12-03
 ---
 
-# pstack
+# Pstack Skill
 
-Lauren Tan's rigor layer. 59 skills, 24 named principles. The whole point is the opposite of
-optimistic: an agent that says "fixed" has not fixed anything, and the only thing that counts is
-an outside judge showing it works.
+Lauren Tan's rigor layer: 59 skills and 24 named principles, vendored locally and read on
+demand. The whole point is the opposite of optimistic: an agent that says "fixed" has not fixed
+anything, and the only thing that counts is an outside judge showing it works.
+
+## When to Use
+
+- The user says "pstack", "poteto mode", "be rigorous", "prove it works", "show me your work".
+- The user says "did you actually verify", "don't trust it, verify", "attack the premise".
+- The user says "reframe this", "sharpen this", "interrogate this", "blast radius", "unslop".
+- The user says "arena this", "why does this exist", "how does this work", "first principles".
+- The user says "idempotent" or "subtract before you add".
+- A claim of "done" or "fixed" needs an outside judge before it ships.
+
+## Prerequisites
+
+- The vendored tree at `C:\Users\frank\.claude\skills-vendor\pstack\skills\<name>\SKILL.md`.
+- `read_file` to load the exact skill or principle playbook.
+- The outside judge that will decide the claim.
+
+## How to Run
+
+1. Pick the skill or principle that matches the task from the tables below.
+2. `read_file` its body from the vendored tree; do not guess at the content.
+3. Follow it, and run the proof it asks for.
+4. Report with the outside judge's result, not your own reading of the diff.
+
+## Quick Reference
 
 **All skill bodies live outside the auto-loaded catalog**, at:
 
     C:\Users\frank\.claude\skills-vendor\pstack\skills\<name>\SKILL.md
 
-Read the file when the task matches. Do not guess at the content.
-
-## The five rules that outrank everything else
-
-1. **Prove it works.** Run the thing. A test, a reproduction, a diff against real output. Never
-   grade your own work from reading it.
-2. **Attack the premise.** Before optimizing the answer, check that the question is the right one.
-3. **Subtract before you add.** The best fix usually deletes something. New code is a cost.
-4. **Never block on the human.** Find a way forward, mark the assumption, keep going.
-5. **Guard the context window.** Load what you need, when you need it - never everything up front.
-
-## Skills
+### Skills
 
 | Skill | What it does |
 |---|---|
@@ -93,9 +106,37 @@ Read the file when the task matches. Do not guess at the content.
 | `unslop` | Cut AI tells from any writing. |
 | `why` | Use for 'why does X work this way', 'why we picked Y', design rationale, regressions, postmortems, or data-backed thresholds. Returns a cited read... |
 
-## The 24 principles
+
+### The 24 principles
 
 attack-the-premise, boundary-discipline, build-the-lever, encode-lessons-in-structure, exhaust-the-design-space, experience-first, explain-the-number, fix-root-causes, foundational-thinking, guard-the-context-window, laziness-protocol, make-operations-idempotent, migrate-callers-then-delete-legacy-apis, minimize-reader-load, model-the-domain, never-block-on-the-human, outcome-oriented-execution, prove-it-works, redesign-from-first-principles, separate-before-serializing-shared-state, sequence-verifiable-units, subtract-before-you-add, test-behavior-not-implementation, type-system-discipline
 
 Each has a full playbook at `skills-vendor\pstack\skills\principle-<name>\SKILL.md`. Read one when
 a decision needs a stated rule rather than a judgment call.
+
+## Procedure
+
+### The five rules that outrank everything else
+
+1. **Prove it works.** Run the thing. A test, a reproduction, a diff against real output. Never
+   grade your own work from reading it.
+2. **Attack the premise.** Before optimizing the answer, check that the question is the right one.
+3. **Subtract before you add.** The best fix usually deletes something. New code is a cost.
+4. **Never block on the human.** Find a way forward, mark the assumption, keep going.
+5. **Guard the context window.** Load what you need, when you need it - never everything up front.
+
+
+## Pitfalls
+
+- **Grading your own work.** Reading your own diff is not proof.
+- **Optimizing the wrong answer.** If the premise is wrong, a better answer is still wrong.
+- **Adding before subtracting.** New code is a cost; delete first.
+- **Blocking on the human.** For reversible work, mark the assumption and keep going.
+- **Loading everything up front.** Load the one skill or principle the task needs.
+- **Guessing the body.** The tables are indexes; read the vendored file.
+
+## Verification
+
+- The skill or principle body was read from the vendored path, not reconstructed.
+- The proof the skill asks for actually ran, and its real output is quoted.
+- A claim of done carries an outside judge, never the author's own reading.

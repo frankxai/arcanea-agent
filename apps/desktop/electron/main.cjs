@@ -6382,7 +6382,7 @@ ipcMain.handle('hermes:vscode-theme:fetch', async (_event, id) => fetchMarketpla
 ipcMain.handle('hermes:vscode-theme:search', async (_event, query) => searchMarketplaceThemes(String(query || ''), 20))
 
 // ---------------------------------------------------------------------------
-// hermes:// deep links (e.g. hermes://blueprint/morning-brief?time=08:00).
+// Deep links: hermes:// or arcanea-agent:// (e.g. arcanea-agent://blueprint/morning-brief?time=08:00).
 // A docs/dashboard "Send to App" button opens this URL; we route it into the
 // running app's chat composer. Three delivery paths: macOS 'open-url',
 // Win/Linux running-app 'second-instance' (argv), Win/Linux cold-start argv.
@@ -6391,9 +6391,12 @@ const HERMES_PROTOCOL = 'hermes'
 let _pendingDeepLink = null
 let _rendererReadyForDeepLink = false
 
+const DEEP_LINK_SCHEMES = ['hermes', 'arcanea-agent']
+
 function _extractDeepLink(argv) {
   if (!Array.isArray(argv)) return null
-  return argv.find(a => typeof a === 'string' && a.startsWith(`${HERMES_PROTOCOL}://`)) || null
+  const prefixes = DEEP_LINK_SCHEMES.map(scheme => `${scheme}://`)
+  return argv.find(a => typeof a === 'string' && prefixes.some(prefix => a.startsWith(prefix))) || null
 }
 
 function handleDeepLink(url) {
@@ -6444,16 +6447,20 @@ ipcMain.handle('hermes:deep-link-ready', () => {
 })
 
 function registerDeepLinkProtocol() {
-  try {
-    if (process.defaultApp && process.argv.length >= 2) {
-      // Dev: register with the electron exec path + entry script so the OS can
-      // relaunch us with the URL.
-      app.setAsDefaultProtocolClient(HERMES_PROTOCOL, process.execPath, [path.resolve(process.argv[1])])
-    } else {
-      app.setAsDefaultProtocolClient(HERMES_PROTOCOL)
+  // Both the legacy hermes:// scheme and the advertised arcanea-agent:// scheme
+  // are registered, so links in either form reach the dispatcher.
+  for (const scheme of DEEP_LINK_SCHEMES) {
+    try {
+      if (process.defaultApp && process.argv.length >= 2) {
+        // Dev: register with the electron exec path + entry script so the OS can
+        // relaunch us with the URL.
+        app.setAsDefaultProtocolClient(scheme, process.execPath, [path.resolve(process.argv[1])])
+      } else {
+        app.setAsDefaultProtocolClient(scheme)
+      }
+    } catch (err) {
+      rememberLog(`[deeplink] protocol registration failed for ${scheme}: ${err.message}`)
     }
-  } catch (err) {
-    rememberLog(`[deeplink] protocol registration failed: ${err.message}`)
   }
 }
 

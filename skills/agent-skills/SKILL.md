@@ -1,22 +1,44 @@
 ---
 name: agent-skills
-description: Addy Osmani's agent-skills 0.6.19 - 26 production engineering skills covering spec, plan, build, verify, review, ship. Vendored locally; read the named file on demand. Use when a task needs a written spec, a task breakdown, TDD, root-cause debugging, code review before merge, API or interface design, accessibility auditing, security hardening, observability, a migration plan, or a launch checklist.
+description: Routes to 26 vendored engineering skills by lifecycle phase.
 metadata:
   source: https://github.com/addyosmani/agent-skills
   version: 0.6.19
   vendored: C:\Users\frank\.claude\skills-vendor\addyosmani-agent-skills\skills
 ---
 
-# Addy Osmani agent-skills
+# Agent Skills Skill
 
-26 lifecycle skills. Bodies are **not** in the catalog - read the file for the one you need:
+Routes to Addy Osmani's agent-skills 0.6.19: 26 production engineering skills covering spec,
+plan, build, verify, review and ship. Bodies are vendored locally and read on demand, not held
+in the catalog. Codex, Claude Code and Grok each install this as a managed plugin; this router is
+the OpenCode equivalent, so one harness does not carry 26 extra catalog entries.
 
-    C:\Users\frank\.claude\skills-vendor\addyosmani-agent-skills\skills\<name>\SKILL.md
+## When to Use
 
-Codex, Claude Code and Grok each have this installed as a managed plugin. This router is the
-OpenCode equivalent; it exists so one harness does not carry 26 extra catalog entries.
+- A task needs a written spec, a task breakdown, or TDD.
+- Root-cause debugging, or code review before merge.
+- API and interface design, or an accessibility audit.
+- Security hardening, observability, a migration plan, or a launch checklist.
 
-## Skills
+## Prerequisites
+
+- The vendored tree at
+  `C:\Users\frank\.claude\skills-vendor\addyosmani-agent-skills\skills\<name>\SKILL.md`.
+- `read_file` to load the exact skill body.
+- The outside judge that will decide the work is done.
+
+## How to Run
+
+1. Pick the lifecycle phase: before code, while building, before merge, before ship.
+2. Pick the skill from the table by phase, not by name.
+3. `read_file` that skill's `SKILL.md` from the vendored tree.
+4. Follow it, and load `outside-judge` before claiming completion.
+
+## Quick Reference
+
+All bodies live outside the catalog, at
+`C:\Users\frank\.claude\skills-vendor\addyosmani-agent-skills\skills\<name>\SKILL.md`.
 
 | Skill | What it does |
 |---|---|
@@ -47,7 +69,10 @@ OpenCode equivalent; it exists so one harness does not carry 26 extra catalog en
 | `test-driven-development` | Drives development with tests using the red-green-refactor loop. Use when implementing any logic, fixing any bug, or changing any behavior. Use when you need... |
 | `using-agent-skills` | Discovers and invokes agent skills. Use when starting a session, or when you need to decide which skill or workflow applies to the piece of work at hand. Thi... |
 
-## How to use
+
+## Procedure
+
+Pick by phase, not by name:
 
 Pick by phase, not by name:
 
@@ -58,3 +83,17 @@ Pick by phase, not by name:
 
 The outside judge rule still applies: none of these count as done until something other than you
 says so.
+
+## Pitfalls
+
+- **Guessing the body.** Never reconstruct a skill from its one-line table entry; read the file.
+- **Loading all 26.** Load the one skill the task needs, when it needs it.
+- **Treating the router as the skill.** The table is an index, not the procedure.
+- **Skipping the vendor path.** A missing file means the vendored tree is absent; say so instead
+  of improvising.
+
+## Verification
+
+- The named skill's `SKILL.md` was actually read from the vendored path.
+- The outside judge rule still applies: none of these count as done until something other than
+  you says so.

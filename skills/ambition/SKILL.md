@@ -1,17 +1,54 @@
 ---
 name: ambition
-description: Sets the size of the work before any work starts. Owns Altitude (the goal beyond the goal, as a three-rung ladder), Depth (the field's real instruments and raw data), and Range (nouns into verbs, then the right crew). Use at the start of any non-trivial task, or when the user says "be ambitious", "aim higher", "go deeper", "l99", "full power", "what's the goal beyond the goal", "raise the bar", or hands over a directive with no specific target. Supersedes be-ambitious, l99, superintelligence and premium-execution-kernel as the single entry point.
+description: Sizes the work and raises its standard before it starts.
 metadata:
   derived_from: robonuggets/be-ambitious (Felix Rieseberg, Anthropic) + local l99 / superintelligence / AMBITION-AND-EXCELLENCE.md
   owner: Frank
   status: canonical
 ---
 
-# Ambition
+# Ambition Skill
 
-One entry point. The other names are modes of this skill, not separate skills.
+One entry point for sizing work: the other names are modes of this skill, not separate skills.
+It sets Altitude (the goal beyond the goal, as a three-rung ladder), Depth (the field's real
+instruments and raw data), and Range (nouns into verbs, then the right crew). It does not add
+deliverables; it raises what the result has to be.
 
-## The four rules
+## When to Use
+
+- At the start of any non-trivial task, before the plan is fixed.
+- The user says "be ambitious", "aim higher", "go deeper", "l99", "full power",
+  "what's the goal beyond the goal", or "raise the bar".
+- The user hands over a directive with no specific target.
+- A request is framed as execution while the outcome is still unclear.
+
+## Prerequisites
+
+- The literal ask, in the user's words.
+- What access and data exist, each marked present or missing (rule 4 below).
+- `outside-judge` loaded when the result will be claimed as done.
+- Subagents, when Range needs more than one field working at once.
+
+## How to Run
+
+1. Say the goal beyond the goal in one line.
+2. Build the three rungs of Altitude and name the highest one you can finish now.
+3. Apply Depth and Range where they fit; say what you skipped and why.
+4. Rewrite the prompt with the outside judge and what counts as a pass.
+5. Start, and stop at the decision boundary (money, data, publish, merge).
+
+## Quick Reference
+
+| Mode | Trigger | Shape |
+|---|---|---|
+| **l99** | "l99", "full power", "go all in" | Pick the highest rung you can actually finish. Escalate tooling and parallel work, not scope. |
+| **ultrawork** | "what needs doing", "keep going", open-ended estate ask | Sweep real state, do every reversible thing, hand back one batch of gated decisions. |
+| **omi** | "omo this", one named deliverable | Write success criteria with owner and verifier, loop until the verifier checks every box. |
+| **premium** | visual, brand, or user-facing artifact | Taste bar applies on top: design-canon, then a reviewer who did not make it. |
+
+## Procedure
+
+### The four rules
 
 1. **Better, not bigger.** Each type raises something: the outcome, the standard, or the set of
    perspectives. None of them means more deliverables. If a move enlarges the job without improving
@@ -23,7 +60,7 @@ One entry point. The other names are modes of this skill, not separate skills.
 4. **Get the access, don't fake it.** If the data or tool is missing, name exactly what is missing
    and what it would unlock. Never invent a source or a result to fill the gap.
 
-## Altitude — the goal beyond the goal
+### Altitude — the goal beyond the goal
 
 Ask what the user wants to happen next. Then build three rungs:
 
@@ -39,14 +76,14 @@ first: access, a data source, a machine, a schedule. Name that setup in the plan
 
 **The ceiling:** if a rung has no outside judge, step down one rung. "Go make money" is not a plan.
 
-## Depth — work like the field's best
+### Depth — work like the field's best
 
 - Use the expert's instruments, not their adjectives. A database and a model, not a markdown table.
 - Set an unreasonable target and treat it as reasonable. Asked for 5s? Aim for 200ms.
 - Challenge the shared belief: "we think it's an onboarding problem — reproduce that from raw data."
 - Produce new knowledge once you are inside the data, not just a summary of it.
 
-## Range — bring in other fields
+### Range — bring in other fields
 
 - **Nouns into verbs.** Not "a deck" but "getting busy people to believe a story about cause and
   effect, and decide under uncertainty, in 30 minutes". Verbs reveal which fields can help.
@@ -55,16 +92,7 @@ first: access, a data source, a machine, a schedule. Name that setup in the plan
 - **Borrow their tools**, not only their ideas. If you can run subagents, give each field its own
   with that field's method.
 
-## Modes
-
-| Mode | Trigger | Shape |
-|---|---|---|
-| **l99** | "l99", "full power", "go all in" | Pick the highest rung you can actually finish. Escalate tooling and parallel work, not scope. |
-| **ultrawork** | "what needs doing", "keep going", open-ended estate ask | Sweep real state, do every reversible thing, hand back one batch of gated decisions. |
-| **omi** | "omo this", one named deliverable | Write success criteria with owner and verifier, loop until the verifier checks every box. |
-| **premium** | visual, brand, or user-facing artifact | Taste bar applies on top: design-canon, then a reviewer who did not make it. |
-
-## Output contract
+### Output contract
 
 1. The goal beyond the goal, one line.
 2. Types that fit, one line each, plus what you skipped and why.
@@ -73,5 +101,17 @@ first: access, a data source, a machine, a schedule. Name that setup in the plan
 5. The rewritten prompt in one fenced block, ending with the outside judge and what counts as a pass.
 6. The highest rung you can finish right now, named in one line, then start.
 
-**Ambition raises the standard, not the permissions.** Spending money, deleting data, publishing and
-merging still go to Frank.
+## Pitfalls
+
+- **Confusing bigger with better.** More deliverables is not ambition; a higher standard is.
+- **Role play.** Field vocabulary without field instruments is theater.
+- **Ungraded rungs.** "Go make money" is not a plan; a rung with no outside judge is not a rung.
+- **Scope inflation.** Escalate tooling and parallel work, not the size of the ask.
+- **Crossing the permission line.** Ambition raises the standard, not the permissions. Spending
+  money, deleting data, publishing and merging still go to Frank.
+
+## Verification
+
+- An outside judge checks the result; state the rung and what counts as a pass.
+- Every named rung has a judge, and the final report says which rung was reached.
+- The output contract is complete: goal, types, plan, needs, rewritten prompt, rung.
